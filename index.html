@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ایستگاه ۲۸ خرداد — تولدت مبارک هلیا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Vazirmatn:wght@100;300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== LOADING SCREEN ========== -->
+  <div id="loading-screen" role="status" aria-label="در حال بارگذاری">
+    <canvas id="loading-canvas"></canvas>
+    <div class="loading-content">
+      <div class="loading-station-icon">🚂</div>
+      <p class="loading-text">قطار در راه است...</p>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+      <p class="loading-pct" id="loading-pct">0٪</p>
+    </div>
+  </div>
+
+  <!-- ========== OPENING SCENE ========== -->
+  <section id="opening" class="scene" aria-label="صحنه ابتدایی">
+    <canvas id="opening-canvas"></canvas>
+    <div class="fog-layer fog-1"></div>
+    <div class="fog-layer fog-2"></div>
+    <div class="stars-field" id="stars-field"></div>
+    <div class="mountain-silhouette"></div>
+    <div class="tracks-visual"></div>
+
+    <div class="opening-content">
+      <div class="station-sign" id="station-sign">
+        <div class="sign-bracket left"></div>
+        <div class="sign-body">
+          <span class="sign-subtitle">ایستگاه</span>
+          <span class="sign-title">۲۸ خرداد</span>
+        </div>
+        <div class="sign-bracket right"></div>
+      </div>
+
+      <p class="opening-quote" id="opening-quote">
+        بعضی آدما انقدر خوبن که واقعا<br />
+        انتخاب هدیه برای تولدشون خیلی خیلی سخته<br />
+        <br />اما بهترین شخص دنیا امیدوارم این هدیه رو از طرفم قبول کنی 🤍
+      </p>
+
+      <p class="opening-arrival" id="opening-arrival">
+        امشب قطاری اومده<br />که فقط برای یک نفر توقف میکنه.
+      </p>
+
+      <!-- TICKET -->
+      <div class="ticket" id="ticket">
+        <div class="ticket-left">
+          <div class="ticket-logo">🚂</div>
+          <div class="ticket-meta">
+            <span class="ticket-label">مسافر</span>
+            <span class="ticket-value">Helia</span>
+          </div>
+          <div class="ticket-meta">
+            <span class="ticket-label">مقصد</span>
+            <span class="ticket-value">A Better Year</span>
+          </div>
+          <div class="ticket-meta">
+            <span class="ticket-label">صندلی</span>
+            <span class="ticket-value">20</span>
+          </div>
+        </div>
+        <div class="ticket-divider">
+          <div class="notch top"></div>
+          <div class="dashes"></div>
+          <div class="notch bottom"></div>
+        </div>
+        <div class="ticket-right">
+          <div class="ticket-barcode">
+            <div class="barcode-lines"></div>
+          </div>
+          <span class="ticket-date">۲۸ خرداد ۱۴۰۴</span>
+          <span class="ticket-class">✨ First Class ✨</span>
+        </div>
+
+        <button id="board-btn" class="board-btn" aria-label="سوار قطار شو">
+          لطفا سوار قطار شو
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TRAIN ARRIVAL ========== -->
+  <section id="train-arrival" class="scene hidden" aria-label="ورود قطار">
+    <canvas id="arrival-canvas"></canvas>
+    <div class="arrival-fog"></div>
+    <div class="train-lights" id="train-lights"></div>
+    <div class="arrival-message" id="arrival-message">
+      <p>قطار در حال نزدیک شدنه</p>
+    </div>
+  </section>
+
+  <!-- ========== JOURNEY ========== -->
+  <main id="journey" class="hidden" aria-label="سفر">
+    <canvas id="journey-canvas"></canvas>
+
+    <!-- Window frame stays fixed -->
+    <div class="train-window-frame" id="train-window-frame">
+      <div class="window-inner">
+        <div class="window-reflection"></div>
+      </div>
+      <div class="window-seat-label">Seat 21 · Helia</div>
+    </div>
+
+    <!-- Chapter stepper dots -->
+    <div class="chapter-dots" id="chapter-dots" aria-hidden="true">
+      <span class="cdot active" data-ch="1"></span>
+      <span class="cdot" data-ch="2"></span>
+      <span class="cdot" data-ch="3"></span>
+      <span class="cdot" data-ch="4"></span>
+    </div>
+
+    <!-- Chapter 1 -->
+    <div class="chapter active-chapter" id="ch1" data-chapter="1">
+      <div class="chapter-bg ch1-bg"></div>
+      <div class="chapter-card glass-card">
+        <div class="chapter-icon">🌙</div>
+        <h2 class="chapter-title">آرامش</h2>
+        <p class="chapter-text">
+          امیدوارم امسال<br />
+          شب‌هایی داشته باشی<br />
+          که بدون نگرانی بخوابی.
+        </p>
+        <div class="chapter-glow"></div>
+        <button class="next-chapter-btn" data-next="2" aria-label="فصل بعدی">
+          ادامه سفر ↓
+        </button>
+      </div>
+      <div class="floating-particles" data-color="moon"></div>
+    </div>
+
+    <!-- Chapter 2 -->
+    <div class="chapter" id="ch2" data-chapter="2">
+      <div class="chapter-bg ch2-bg"></div>
+      <div class="chapter-card glass-card">
+        <div class="chapter-icon">✨</div>
+        <h2 class="chapter-title">نفس راحت</h2>
+        <p class="chapter-text">
+          امیدوارم روزهایی برسن<br />
+          که نتیجه همه جنگیدن‌هات و تلاش کردنات رو بگیری.
+        </p>
+        <div class="chapter-glow"></div>
+        <button class="next-chapter-btn" data-next="3" aria-label="فصل بعدی">
+          ادامه سفر ↓
+        </button>
+      </div>
+      <div class="floating-particles" data-color="gold"></div>
+    </div>
+
+    <!-- Chapter 3 -->
+    <div class="chapter" id="ch3" data-chapter="3">
+      <div class="chapter-bg ch3-bg"></div>
+      <div class="chapter-card glass-card">
+        <div class="chapter-icon">🌸</div>
+        <h2 class="chapter-title">آدم‌های خوب</h2>
+        <p class="chapter-text">
+          امیدوارم کسانی کنارت باشن<br />
+          که خستگیاتو کمتر کنن<br />
+          نه بیشتر.
+        </p>
+        <div class="chapter-glow"></div>
+        <button class="next-chapter-btn" data-next="4" aria-label="فصل بعدی">
+          ادامه سفر ↓
+        </button>
+      </div>
+      <div class="floating-particles" data-color="rose"></div>
+    </div>
+
+    <!-- Chapter 4 -->
+    <div class="chapter" id="ch4" data-chapter="4">
+      <div class="chapter-bg ch4-bg"></div>
+      <div class="chapter-card glass-card">
+        <div class="chapter-icon">🌟</div>
+        <h2 class="chapter-title">آرزوها</h2>
+        <p class="chapter-text">
+          امیدوارم به قشنگ‌ترین چیزهایی برسی<br />
+          که شاید هنوز حتی به زبون نیاوردی و بهش فکر نکردی🫠🫂
+        </p>
+        <div class="chapter-glow"></div>
+        <button class="next-chapter-btn final-btn" data-next="tunnel" aria-label="ورود به تونل">
+          رسیدیم... ✨
+        </button>
+      </div>
+      <div class="floating-particles" data-color="star"></div>
+    </div>
+  </main>
+
+  <!-- ========== TUNNEL ========== -->
+  <section id="tunnel" class="scene hidden" aria-label="تونل">
+    <canvas id="tunnel-canvas"></canvas>
+    <div class="tunnel-dark"></div>
+    <div class="tunnel-particles" id="tunnel-particles"></div>
+
+    <div class="letter-wrap" id="letter-wrap">
+      <div class="letter-paper glass-card">
+        <div class="letter-header">
+          <span class="letter-stamp">✉</span>
+        </div>
+        <div class="letter-body" id="letter-body" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CELEBRATION ========== -->
+  <section id="celebration" class="scene hidden" aria-label="جشن تولد">
+    <canvas id="fireworks-canvas"></canvas>
+    <canvas id="lanterns-canvas"></canvas>
+
+    <div class="celebration-content" id="celebration-content">
+      <div class="happy-birthday-wrap">
+        <h1 class="hb-title" id="hb-title">HAPPY BIRTHDAY</h1>
+        <h2 class="hb-name" id="hb-name">HELIA</h2>
+      </div>
+      <p class="hb-farsi" id="hb-farsi">✨ تولدت مبارک هلیا جان ✨</p>
+      <p class="hb-level" id="hb-level">Welcome to Level 20</p>
+    </div>
+  </section>
+
+  <audio id="whistle-audio" preload="none" aria-hidden="true"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
